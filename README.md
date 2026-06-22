@@ -11,7 +11,7 @@ The calling workflow should use `actions/checkout` with full history:
 
 ```yaml
 - name: Checkout
-  uses: actions/checkout@v4
+  uses: actions/checkout@v7
   with:
     fetch-depth: 0
 
@@ -27,7 +27,7 @@ Then pass `CHANGELOG.md` to the release action:
 
 ```yaml
 - name: Publish GitHub release
-  uses: softprops/action-gh-release@v2
+  uses: softprops/action-gh-release@v3
   with:
     tag_name: ${{ inputs.version_tag }}
     body_path: CHANGELOG.md
