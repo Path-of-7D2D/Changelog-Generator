@@ -74,3 +74,7 @@ Commit subjects that do not match conventional commit syntax are grouped under
 
 Breaking changes are detected from `!` markers, such as `feat!: ...`, and from
 `BREAKING CHANGE:` or `BREAKING-CHANGE:` footers.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
