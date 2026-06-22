@@ -1,0 +1,58 @@
+name: Changelog Generator
+description: Generate release notes from conventional commits since the previous GitHub release.
+
+inputs:
+  version_tag:
+    description: Release version tag, for example 0.1.0 or v0.1.0.
+    required: true
+  github_token:
+    description: GitHub token used to discover previous releases.
+    required: false
+    default: ""
+  previous_tag:
+    description: Optional explicit previous tag. When set, release discovery is skipped.
+    required: false
+    default: ""
+  output_path:
+    description: File path to write the generated changelog.
+    required: false
+    default: CHANGELOG.md
+  compare_ref:
+    description: Git ref to compare against the previous release tag.
+    required: false
+    default: HEAD
+  include_prereleases:
+    description: Include prereleases when discovering the previous release.
+    required: false
+    default: "false"
+  include_commit_shas:
+    description: Append short commit SHAs to changelog entries.
+    required: false
+    default: "true"
+
+outputs:
+  changelog_path:
+    description: Path to the generated changelog file.
+    value: ${{ steps.generate.outputs.changelog_path }}
+  previous_tag:
+    description: Previous release tag used as the changelog base, if any.
+    value: ${{ steps.generate.outputs.previous_tag }}
+  commit_count:
+    description: Number of commits included in the changelog.
+    value: ${{ steps.generate.outputs.commit_count }}
+
+runs:
+  using: composite
+  steps:
+    - name: Generate changelog
+      id: generate
+      shell: bash
+      env:
+        INPUT_VERSION_TAG: ${{ inputs.version_tag }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github_token }}
+        INPUT_PREVIOUS_TAG: ${{ inputs.previous_tag }}
+        INPUT_OUTPUT_PATH: ${{ inputs.output_path }}
+        INPUT_COMPARE_REF: ${{ inputs.compare_ref }}
+        INPUT_INCLUDE_PRERELEASES: ${{ inputs.include_prereleases }}
+        INPUT_INCLUDE_COMMIT_SHAS: ${{ inputs.include_commit_shas }}
+      run: node "$GITHUB_ACTION_PATH/src/generate-changelog.js"
